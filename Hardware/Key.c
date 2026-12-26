@@ -61,7 +61,7 @@ int8_t enter_anim_offset = 0;
 void Key_pros(void)
 {
 	static uint8_t key_quit = 0;
-	if(key_tick-key_quit<20)	return;
+	if((uint8_t)(key_tick - key_quit) < 20)	return;
 	key_quit=key_tick;
 
 	b1_data=GPIO_ReadInputDataBit(GPIOB,GPIO_Pin_1);
@@ -126,8 +126,8 @@ void Key_pros(void)
 						if(MyRTC_Time[1]<1)		MyRTC_Time[1]=12;
 						if(MyRTC_Time[2]<1)		MyRTC_Time[2]=31;
 						if(MyRTC_Time[3]>23)		MyRTC_Time[3]=23;
-						if(MyRTC_Time[4]>59)		MyRTC_Time[4]=60;
-						if(MyRTC_Time[5]>59)		MyRTC_Time[5]=60;
+						if(MyRTC_Time[4]>59)		MyRTC_Time[4]=59;
+						if(MyRTC_Time[5]>59)		MyRTC_Time[5]=59;
 					}
 				}
 
