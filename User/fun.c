@@ -1,4 +1,4 @@
-#include "fun.h"
+﻿#include "fun.h"
 
 uint16_t temp;
 uint8_t hour_tick,minu_tick,sec_tick;
